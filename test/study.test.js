@@ -126,6 +126,30 @@ test('The offline deliverable has no active external dependencies or template fr
   }
 });
 
+test('Both README clocks show elapsed whole seconds at stable positions',()=>{
+  const {first,second}=require('../scripts/frames');
+  for(const render of [first,second]){
+    for(let i=0;i<=120;i++){
+      const svg=render(i/2);
+      const clock=[...svg.matchAll(/<text x="([\d.]+)" y="[\d.]+"[^>]*>([^<]+)<\/text>/g)].slice(0,3);
+      assert.deepEqual(clock.map(m=>m[1]),['61','86','119']);
+      assert.equal(clock.map(m=>m[2]).join(''),String(Math.floor(i/2)).padStart(2,'0')+'s');
+    }
+  }
+  for(const name of ['warm-start','buffers']){
+    const data=fs.readFileSync(path.join(__dirname,'..','media',name+'.webp'));
+    const delays=[];
+    for(let offset=12;offset+8<=data.length;){
+      const length=data.readUInt32LE(offset+4);
+      if(data.toString('ascii',offset,offset+4)==='ANMF')delays.push(data.readUIntLE(offset+20,3));
+      offset+=8+length+(length%2);
+    }
+    assert.equal(delays.length,121);
+    for(let j=0;j<120;j+=2)assert.ok(delays[j]+delays[j+1]>=300);
+    for(const j of [30,66,120])assert.ok(delays[j]>=600);
+  }
+});
+
 test('Documentation links resolve to local files or HTTPS references',()=>{
   const root=path.join(__dirname,'..');
   const files=['README.md','CONTRIBUTING.md','CHANGELOG.md'];

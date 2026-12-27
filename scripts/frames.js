@@ -10,7 +10,18 @@ const curves=['direct','mixed','hybrid'].map(kind=>S.run(input,{...S.demoDevice,
 const colors=[P.cold,P.warm,P.green], labels=['Direct','Mixed','Hybrid'];
 const x=t=>79+9.93*t,y=d=>300+d*17.8;
 const at=(k,t)=>curves[k].out[Math.floor(t/dt+1e-6)];
-const ticks=t=>(Number.isInteger(t)?t.toFixed(0):t.toFixed(1))+' s';
+
+// A stable, two-digit elapsed clock. Each glyph has its own centre even
+// when the host renderer substitutes a proportional font. Half-second
+// samples still move the cursor but never shift the unit or the title.
+function heading(t,title,size){
+  const [tens,ones]=String(Math.floor(t)).padStart(2,'0');
+  return box(35,14,110,58,P.ink,11)
+    +text(61,56,tens,41,P.white,700,'middle')
+    +text(86,56,ones,41,P.white,700,'middle')
+    +text(119,55,'s',31,'#bce4e0',700,'middle')
+    +text(165,56,title,size,P.ink,400,'start',true);
+}
 
 function chart(t,all){
   let b=box(x(0),y(0),x(60)-x(0),y(2)-y(0),P.mint);
@@ -65,13 +76,13 @@ function heater(t){
 }
 function first(t){
   const title='A warm start can fool you';
-  let b=text(35,56,title,39,P.ink,400,'start',true)+text(680,55,ticks(t),29,P.ink2,700,'end');
+  let b=heading(t,title,39);
   b+=heater(t)+chart(t,false);
   return svg(W,H,title,'An ideal 18 s cold pulse moves through a warm supply line. The shower delivers warm water for 15 s, then drops by 10 °C until 33 s.',b);
 }
 function second(t){
   const title='Same dip, two ways to store heat';
-  let b=text(35,56,title,35,P.ink,400,'start',true)+text(680,55,ticks(t),29,P.ink2,700,'end');
+  let b=heading(t,title,35);
   b+=text(38,99,'Temperature drop at the outlet',23,P.ink2,400);
   b+=text(681,99,'6 L buffers',23,P.ink2,700,'end');
   for(let i=0;i<3;i++){

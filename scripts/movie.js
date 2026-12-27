@@ -12,8 +12,9 @@ async function animate(name,paint){
     if(page.length!==bytes)throw Error('Unexpected frame dimensions');
     page.copy(raster,i*bytes);
   }
-  const delay=Array(pages).fill(75);
-  delay[0]=450;delay[30]=350;delay[66]=350;delay[pages-1]=1400;
+  // Two frames per clock reading. Hold the first cold and warm samples.
+  const delay=Array(pages).fill(150);
+  delay[0]=650;delay[30]=650;delay[66]=650;delay[pages-1]=1600;
   const buffer=await sharp(raster,{raw:{width:W,height:H*pages,pageHeight:H,channels:3}})
     .webp({lossless:true,effort:3,loop:0,delay}).toBuffer();
   const meta=await sharp(buffer,{animated:true}).metadata();
