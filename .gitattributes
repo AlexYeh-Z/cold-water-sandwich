@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.webp binary
+results/*.csv linguist-generated=true
+results/*.json linguist-generated=true
+examples/*.csv linguist-generated=true
+figures/*.svg linguist-generated=true
+index.html linguist-generated=true
