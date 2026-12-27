@@ -1,0 +1,313 @@
+{
+  "single": {
+    "stats": {
+      "type": "sandwich",
+      "events": [
+        {
+          "start": 15,
+          "end": 33,
+          "seconds": 18,
+          "liters": 2.4,
+          "excessKJ": 71.441067
+        }
+      ],
+      "min": 30,
+      "max": 40,
+      "minTime": 17,
+      "maxGap": 0.5,
+      "steady": 40,
+      "wholeLiters": 6.666667,
+      "untilLiters": 4.4,
+      "coldSeconds": 18,
+      "coldLiters": 2.4,
+      "excessKJ": 71.441067,
+      "highSeconds": 0,
+      "stableFrom": 33,
+      "end": 50,
+      "measuredFlow": true
+    },
+    "replay": {
+      "available": true,
+      "dt": 0.05,
+      "results": [
+        {
+          "kind": "direct",
+          "peak": 10,
+          "timeOutside": 18,
+          "exceed": 128,
+          "residualKJ": 0
+        },
+        {
+          "kind": "mixed",
+          "peak": 3.643067,
+          "timeOutside": 32.97946,
+          "exceed": 26.502727,
+          "residualKJ": -2.12e-13
+        },
+        {
+          "kind": "hybrid",
+          "peak": 1.8,
+          "timeOutside": 0,
+          "exceed": 0,
+          "residualKJ": -3.72e-13
+        }
+      ]
+    },
+    "comparison": {
+      "maintain": 1.333333,
+      "deltaLow": 1.066667,
+      "deltaHigh": 3.066667,
+      "choice": "keep",
+      "shortBreak": 18,
+      "longBreak": 33
+    },
+    "uncertainty": {
+      "low": 0.708333,
+      "high": 3.4975,
+      "choice": "keep",
+      "flowError": 0.05,
+      "timeError": 1,
+      "thresholdError": 0.5
+    }
+  },
+  "variable": {
+    "stats": {
+      "type": "sandwich",
+      "events": [
+        {
+          "start": 21,
+          "end": 45,
+          "seconds": 24,
+          "liters": 2.6615,
+          "excessKJ": 43.592986
+        }
+      ],
+      "min": 33,
+      "max": 40,
+      "minTime": 26,
+      "maxGap": 0.5,
+      "steady": 40,
+      "wholeLiters": 7.722604,
+      "untilLiters": 5.250742,
+      "coldSeconds": 24,
+      "coldLiters": 2.6615,
+      "excessKJ": 43.592986,
+      "highSeconds": 0,
+      "stableFrom": 45,
+      "end": 65,
+      "measuredFlow": true
+    },
+    "replay": {
+      "available": true,
+      "dt": 0.05,
+      "results": [
+        {
+          "kind": "direct",
+          "peak": 7,
+          "timeOutside": 24,
+          "exceed": 95,
+          "residualKJ": 0
+        },
+        {
+          "kind": "mixed",
+          "peak": 2.608038,
+          "timeOutside": 20.347461,
+          "exceed": 7.057653,
+          "residualKJ": -9.29e-14
+        },
+        {
+          "kind": "hybrid",
+          "peak": 1.799944,
+          "timeOutside": 0,
+          "exceed": 0,
+          "residualKJ": 7.44e-14
+        }
+      ]
+    },
+    "comparison": {
+      "maintain": 1.333333,
+      "deltaLow": 1.328167,
+      "deltaHigh": 3.917409,
+      "choice": "keep",
+      "shortBreak": 19.96125,
+      "longBreak": 39.380566
+    },
+    "uncertainty": {
+      "low": 0.87657,
+      "high": 4.435474,
+      "choice": "keep",
+      "flowError": 0.05,
+      "timeError": 1,
+      "thresholdError": 0.5
+    }
+  },
+  "two": {
+    "stats": {
+      "type": "multiple",
+      "events": [
+        {
+          "start": 15,
+          "end": 33,
+          "seconds": 18,
+          "liters": 2.4,
+          "excessKJ": 71.441067
+        },
+        {
+          "start": 43.6,
+          "end": 50.4,
+          "seconds": 6.8,
+          "liters": 0.906667,
+          "excessKJ": 7.36736
+        }
+      ],
+      "min": 30,
+      "max": 40,
+      "minTime": 17,
+      "maxGap": 0.5,
+      "steady": 40,
+      "wholeLiters": 8.533333,
+      "untilLiters": 6.72,
+      "coldSeconds": 24.8,
+      "coldLiters": 3.306667,
+      "excessKJ": 78.808427,
+      "highSeconds": 0,
+      "stableFrom": 50.4,
+      "end": 64,
+      "measuredFlow": true
+    },
+    "replay": {
+      "available": false,
+      "message": "Replay requires a single complete dip without an excursion above the comparison band."
+    },
+    "comparison": null,
+    "uncertainty": null
+  },
+  "overshoot": {
+    "stats": {
+      "type": "sandwich",
+      "events": [
+        {
+          "start": 15,
+          "end": 33,
+          "seconds": 18,
+          "liters": 2.4,
+          "excessKJ": 71.441067
+        }
+      ],
+      "min": 30,
+      "max": 45,
+      "minTime": 17,
+      "maxGap": 0.5,
+      "steady": 40,
+      "wholeLiters": 8,
+      "untilLiters": 4.4,
+      "coldSeconds": 18,
+      "coldLiters": 2.4,
+      "excessKJ": 71.441067,
+      "highSeconds": 4.600024,
+      "stableFrom": 40.800012,
+      "end": 60,
+      "measuredFlow": true
+    },
+    "replay": {
+      "available": false,
+      "message": "Replay requires a single complete dip without an excursion above the comparison band."
+    },
+    "comparison": null,
+    "uncertainty": null
+  },
+  "partial": {
+    "stats": {
+      "type": "incomplete",
+      "events": [
+        {
+          "start": 15,
+          "end": 32,
+          "seconds": 17,
+          "liters": 2.266667,
+          "excessKJ": 70.3248
+        }
+      ],
+      "min": 30,
+      "max": 40,
+      "minTime": 17,
+      "maxGap": 0.5,
+      "steady": 40,
+      "wholeLiters": 4.266667,
+      "untilLiters": 4.266667,
+      "coldSeconds": 17,
+      "coldLiters": 2.266667,
+      "excessKJ": 70.3248,
+      "highSeconds": 0,
+      "stableFrom": null,
+      "end": 32,
+      "measuredFlow": true
+    },
+    "replay": {
+      "available": false,
+      "message": "Replay requires a single complete dip without an excursion above the comparison band."
+    },
+    "comparison": null,
+    "uncertainty": null
+  },
+  "cold": {
+    "stats": {
+      "type": "coldStart",
+      "events": [
+        {
+          "start": 0,
+          "end": 9,
+          "seconds": 9,
+          "liters": 1.2,
+          "excessKJ": 22.6044
+        }
+      ],
+      "min": 29,
+      "max": 40,
+      "minTime": 0,
+      "maxGap": 0.5,
+      "steady": 40,
+      "wholeLiters": 6,
+      "untilLiters": 1.2,
+      "coldSeconds": 9,
+      "coldLiters": 1.2,
+      "excessKJ": 22.6044,
+      "highSeconds": 0,
+      "stableFrom": 9,
+      "end": 45,
+      "measuredFlow": false
+    },
+    "replay": {
+      "available": false,
+      "message": "Replay requires a single complete dip without an excursion above the comparison band."
+    },
+    "comparison": null,
+    "uncertainty": null
+  },
+  "stable": {
+    "stats": {
+      "type": "none",
+      "events": [],
+      "min": 39.8001,
+      "max": 40.2,
+      "minTime": 28.5,
+      "maxGap": 0.5,
+      "steady": 40,
+      "wholeLiters": 8,
+      "untilLiters": 0,
+      "coldSeconds": 0,
+      "coldLiters": 0,
+      "excessKJ": 0,
+      "highSeconds": 0,
+      "stableFrom": 0,
+      "end": 60,
+      "measuredFlow": false
+    },
+    "replay": {
+      "available": false,
+      "message": "Replay requires a single complete dip without an excursion above the comparison band."
+    },
+    "comparison": null,
+    "uncertainty": null
+  }
+}

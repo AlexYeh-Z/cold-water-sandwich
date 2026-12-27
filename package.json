@@ -1,0 +1,19 @@
+{
+  "name": "cold-water-sandwich",
+  "version": "1.0.0",
+  "description": "A two-part numerical study of cold dips in on-demand hot water, with a local trace reader.",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/physics.test.js test/measure.test.js test/study.test.js",
+    "example": "node src/analyze.js examples/single.csv --steady 40 --pause 10 --keep-flow 8",
+    "build": "node scripts/figures.js && node scripts/build.js",
+    "reproduce": "node scripts/generate.js && npm test",
+    "verify": "node scripts/verify.js",
+    "audit:python": "python3 audit/review.py",
+    "test:browser": "node test/browser.js",
+    "movies": "node scripts/movie.js",
+    "brief": "node scripts/brief.js"
+  }
+}

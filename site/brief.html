@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<title>Cold Water Sandwich | A two-part numerical study</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#132f40;--soft:#455f6b;--green:#006a5d;--blue:#155da1;--brown:#92410d;--rule:#bdcdd1}
+html,body{margin:0;color:var(--ink);font:11.4pt/1.44 "Helvetica Neue",Arial,sans-serif;font-variant-numeric:tabular-nums;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+section{width:210mm;height:296.6mm;position:relative;padding:12.5mm 16.5mm 16mm;break-after:page}
+section:last-of-type{break-after:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:9.5pt;line-height:1.38;font-weight:600;color:var(--soft);letter-spacing:.02em}
+header{padding-bottom:3.3mm;border-bottom:1.3pt solid var(--ink);margin-bottom:7mm}
+header span:last-child{color:var(--green)}
+footer{position:absolute;bottom:10mm;left:16.5mm;right:16.5mm;border-top:1px solid var(--rule);padding-top:3mm;font-size:9pt}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:normal 29pt/1.07 Georgia,serif;letter-spacing:-.026em;text-wrap:balance}
+h1{font-size:39pt}
+h2{font-size:27pt}
+h3{font-size:14.3pt;line-height:1.23;letter-spacing:-.015em;margin-block:5.4mm 1.7mm}
+p+p{margin-top:2.2mm}
+.lead{color:var(--soft);font-size:13pt;line-height:1.37;margin:3.2mm 0 5.4mm}
+.hero{font:normal 17pt/1.28 Georgia,serif;letter-spacing:-.012em;margin:4mm 0 6.5mm}
+a{color:var(--blue);text-decoration:underline;text-underline-offset:.15em}
+figure{margin:4.6mm 0 4mm}
+figure img{display:block;width:100%}
+figcaption,.fine,.source{font-size:9.6pt;color:var(--soft);line-height:1.41;margin-top:2.6mm}
+.duo,.columns{display:grid;grid-template-columns:1fr 1fr;gap:6mm}
+.duo{gap:3mm}
+.duo img{width:100%;display:block}
+.duo b{display:block;font-size:11pt;color:var(--green);padding-bottom:1.8mm}
+.call,.warn{margin-top:4.7mm;padding:3.8mm 4.7mm;background:#e2f0e9;color:#104b43;font-size:11pt}
+.warn{background:#faf0e1;color:#68340e}
+table{width:100%;border-collapse:collapse;margin:3mm 0 4mm;font-size:10.6pt;line-height:1.3}
+th,td{border-bottom:1px solid var(--rule);padding:2.2mm 1.6mm;text-align:right}
+th{font-weight:600;color:var(--soft);font-size:9.8pt}
+th:first-child,td:first-child{padding-left:0;text-align:left}
+th:last-child,td:last-child{padding-right:0}
+tr.feature td{font-weight:700;color:var(--green)}
+.tight td,.tight th{padding-block:1.7mm}
+.smallchart{width:88%;margin-inline:auto}
+section:nth-of-type(2) .smallchart{width:82%}
+section:nth-of-type(6) figure{width:85%;margin-inline:auto}
+section:nth-of-type(5) h3,section:nth-of-type(6) h3{margin-top:3mm}
+section:nth-of-type(5) .tight td,section:nth-of-type(5) .tight th{padding-block:1.4mm}
+.source{padding-top:2.4mm;border-top:1px solid var(--rule);margin-top:5mm}
+.form td{height:8.8mm;border:1px solid var(--rule);padding:1.6mm 2mm;text-align:left}
+.form th{text-align:center;border:1px solid var(--rule);background:#edf2f2}
+.form th:first-child{width:37%;text-align:left;padding-left:2mm}
+.blank{height:10mm;border-bottom:1px solid var(--rule)}
+code{font-family:Menlo,Consolas,monospace;font-size:.88em}
+.zh{font-family:"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;font-size:11.4pt;line-height:1.64}
+.zh h2{font:600 26pt/1.3 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.zh h3{font-size:13.6pt}
+.zh .lead{font-size:12pt;line-height:1.52}
+.zh table{font-size:10.5pt}
+.zh .call{line-height:1.6}
+</style></head><body>
+<section data-title="Overview">
+<header></header><article>
+<h1>Cold Water Sandwich</h1>
+<p class="hero">How a warm shower turns cold, and how much water<br>or stored heat it takes to avoid the dip.</p>
+<div class="duo">
+ <div><b>Part I &nbsp; The shower</b><img src="chart:warm-start" alt="The shower receives a cold pulse 15 seconds after flow begins."></div>
+ <div><b>Part II &nbsp; The buffer</b><img src="chart:buffers" alt="The same pulse reaches two storage models of the same size."></div>
+</div>
+<p class="fine">A single invented draw at 8 L/min. Water at the fixture starts warm, falls 10 °C after 15 s and recovers at 33 s. The right panel compares an untreated stream with two 6 L models.</p>
+<h3>When a short pause uses less water</h3>
+<p>For a brief attended pause, compare the litres that would flow continuously with the litres normally left unused on restart. In this example, 10 s of stable flow uses 1.33 L. The cold part alone contains 2.40 L. Waiting through the whole dip uses 4.40 L. Shut off during longer breaks.</p>
+<h3>Where a buffer helps</h3>
+<p>We screened 656 designs and evaluated the selected models on 2,048 new synthetic pulses. A 6&nbsp;L hybrid limited the peak drop to 2&nbsp;°C in 1,864 cases. A 6&nbsp;L mixed store did so in 706. A larger 32&nbsp;L mixed store did better than both, with 1,909 passes.</p>
+<div class="warn"><strong>Research status.</strong> These are numerical results. No physical prototype or household measurements are claimed. Keep the stream off people while testing. A 2 °C comparison cannot establish a safe shower temperature.</div>
+<p class="source">The companion repository includes an offline calculator, raw simulation tables, equations and reproducible code. The field sheet is on page 7. 中文摘要见第 8 页。</p>
+</article><footer></footer></section>
+<section data-title="Part I / Water use">
+<header></header><article>
+<h2>Count the litres that go unused</h2>
+<p class="lead">The time the tap stays closed, the first warm interval and the cold interval are three different measurements.</p>
+<p>Measure total fixture flow. Multiply L/min by seconds and divide by 60, or integrate the recorded flow if it varies. A panel may show only the heated branch.</p>
+<table>
+<tr><th>One example at 8 L/min</th><th>Time</th><th>Unused water</th></tr>
+<tr><td>Maintain stable flow during a short pause</td><td>10 s</td><td>1.33 L</td></tr>
+<tr><td>Restart and avoid only the cold interval</td><td>18 s</td><td>2.40 L</td></tr>
+<tr><td>Restart and stay clear through recovery</td><td>33 s</td><td>4.40 L</td></tr>
+</table>
+<p>The break-even pauses are 18 and 33 s. For 25 s, the answer depends on how much early warm water can be used. Keep useful washing volume constant.</p>
+<figure class="smallchart"><img src="chart:pauses" alt="Counts for five hypothetical pause lengths among 588 simulated dips."></figure>
+<p><strong>How to read the chart.</strong> In 465 of 588 synthetic dips, maintaining flow for 10 s uses less in both scenarios. With a ±0.5 °C cutoff error, ±5% flow error and ±1 s pause error, 390 comparisons retain that conclusion.</p>
+<div class="call">Check that uninterrupted delivery is stable first. Avoid throttling to a trickle, leaving a running outlet unattended or reacting to the dip by adding more hot water. Water-use differences do not measure fuel savings.</div>
+</article><footer></footer></section>
+<section data-title="Part I / The first draw">
+<header></header><article>
+<h2>Why preheating can leave a cold dip</h2>
+<p class="lead">A warm supply line can mask a gap in useful heat. Water admitted during the gap reaches the shower after the first warm water.</p>
+<figure><img src="chart:loop" alt="A return loop gives a smaller first dip but can cause a second one."></figure>
+<h3>A second chance to get it wrong</h3>
+<p>In 508 of 588 no-return dipping draws, the stream started warm for at least five seconds. In a separate set with 6 L/min of return flow and no power adjustment for the cooler return, 48 of 216 draws had more than one dip. In 46 of these, another dip followed at least five warm seconds after the first.</p>
+<p>When simulated power compensated for the cooler return, the extra episodes disappeared. Shortening the source heat gap to 0.75 s in the separate no-return experiment removed 468 of the original 588 dips. These are test conditions for engineering review.</p>
+<h3>Check the first draw separately</h3>
+<p>Record the normal end of preheating and the full first use. Waiting with the tap closed may leave the cold segment in the line. If the problem repeats, ask service to review branch coverage, normal handoff to demand and return behavior.</p>
+<p class="source">Background on the warm-line mechanism comes from <a href="https://basc.pnnl.gov/resource-guides/gas-fired-tankless-water-heaters">Building America</a>. The one-node model uses a scale from <a href="https://www.nrel.gov/docs/fy08osti/42917.pdf">Burch et al., Table 5</a>. Branch balancing and check valves are discussed by <a href="https://www.caleffi.com/en-us/blog/3-multiple-branch-recirculation-systems">Caleffi</a>.</p>
+</article><footer></footer></section>
+<section data-title="Part II / Storage limits">
+<header></header><article>
+<h2>What must a buffer absorb?</h2>
+<p class="lead">In the illustrative 18 s dip, 2.40 L arrives 10 °C below the steady temperature. The total heat deficit is 100.46 kJ.</p>
+<p>Limiting the drop to 2 °C means supplying or deferring at least 80.37 kJ. Without added heat, releasing that deferred deficit into the same flow at a drop of at most 2 °C takes at least 72 s after the pulse. This recovery requires flowing water.</p>
+<table>
+<tr><th>Effective volume for a square pulse</th><th>Ideal condition</th><th>Minimum</th></tr>
+<tr><td>Selective exchange</td><td>Instant, perfect separation</td><td>1.92 L</td></tr>
+<tr><td>Fixed flow paths</td><td>Exact, lossless delays</td><td>4.80 L</td></tr>
+<tr><td>Fully mixed chamber</td><td>Uniform temperature</td><td>10.76 L</td></tr>
+</table>
+<figure class="smallchart"><img src="chart:delay" alt="Five delayed copies just touch at eight litres per minute and overlap when flow rises."></figure>
+<h3>Why five paths appear in this example</h3>
+<p>To turn a 10 °C pulse into at most 2 °C, at most one fifth of the total flow can carry the cold pulse at once. Place successive fifths one pulse-volume apart. The earliest possible shifts are 0, 2.4, 4.8, 7.2 and 9.6 L. Their mean is 4.8 L.</p>
+<p>Any earlier concentration puts more than one fifth of the flow into some window of 2.4 L. The full derivation covers unequal weights too. Its assumptions exclude real flow imbalance, losses, stagnation and pressure constraints.</p>
+<p class="source">The fixed-delay model uses <a href="https://www.umich.edu/~elements/5e/16chap/Fogler_Web_Ch16.pdf">residence-time distributions</a>. See <code>docs/METHODS.md</code> for the proof and <code>results/limit-check.csv</code> for 90 numerical checks. These limits are not product sizes.</p>
+</article><footer></footer></section>
+
+<section data-title="Part II / Comparison">
+<header></header><article>
+<h2>Two ways to protect one reserve</h2>
+<p class="lead">A selective store can reserve warm water for the main dip. A small mixed chamber downstream can soften the first cold edge that slips through during sensor lag.</p>
+<figure class="smallchart"><img src="chart:comparison" alt="The hybrid performs best of four six-litre models for both pulse lengths."></figure>
+<h3>How we chose the comparator</h3>
+<p>Screen 656 configurations on 432 synthetic dips. Within each family, choose the smallest tested capacity that keeps at least 90% within 2 °C. Compare fixed candidates on 2,048 new dips. Initial temperature, usable volume, depth, sensor error and mixing vary across runs.</p>
+<table class="tight">
+<tr><th>Fixed model</th><th>Within 2 °C</th><th>95th percentile drop</th><th>Mean excess</th></tr>
+<tr><td>6 L mixed</td><td>706</td><td>6.64 °C</td><td>30.23 K·s</td></tr>
+<tr><td>6 L fixed paths</td><td>1,159</td><td>4.84 °C</td><td>31.49 K·s</td></tr>
+<tr><td>6 L selective</td><td>635</td><td>13.22 °C</td><td>1.31 K·s</td></tr>
+<tr class="feature"><td>6 L hybrid</td><td>1,864</td><td>2.35 °C</td><td>0.75 K·s</td></tr>
+<tr><td>16 L fixed paths</td><td>1,868</td><td>2.23 °C</td><td>2.64 K·s</td></tr>
+<tr><td>32 L mixed</td><td>1,909</td><td>2.10 °C</td><td>0.57 K·s</td></tr>
+</table>
+<p>The selected hybrid has nominal volumes of 5.2 L for separation and 0.8 L for final mixing, with a 1.8 °C target. It gives a larger peak drop than the 6 L mixed model on 609 cases. Its advantage depends on the chosen criterion.</p>
+<p class="source">Mean excess integrates only the portion beyond 2 °C. The main test starts at pulse onset. Read <code>results/test.csv</code> for all eight comparisons and <code>results/paired.csv</code> for paired changes.</p>
+</article><footer></footer></section>
+<section data-title="Part II / Failure modes">
+<header></header><article>
+<h2>The reserve can run out</h2>
+<p class="lead">A long cold pulse or a second draw before recharge can defeat a design that handled a single short dip.</p>
+<figure><img src="chart:failure" alt="On test 1104 the reserve empties and the temperature drops sharply."></figure>
+<table class="tight">
+<tr><th>One change at a time</th><th>Hybrid within 2 °C, out of 2,048</th></tr>
+<tr><td>Original single pulse</td><td>1,864</td></tr>
+<tr><td>Sensor and response lag of 1.2 s</td><td>1,109</td></tr>
+<tr><td>Only 50% usable volume</td><td>1,379</td></tr>
+<tr><td>Two dips, with 10 s of warm flow between</td><td>784</td></tr>
+<tr><td>Two dips, with 120 s of warm flow between</td><td>1,706</td></tr>
+<tr><td>Storage starts 4 °C below steady</td><td>0</td></tr>
+</table>
+<h3>What still needs a bench test</h3>
+<p>The hybrid passed 519 of 588 dipping source replays. A real buffer can change flow and heater behavior. Test pressure loss, overshoot, water age and burner response separately.</p>
+<div class="warn"><strong>Do not modify equipment from these models.</strong> Qualified designers must address scalding, pressure faults and unsafe storage conditions.</div>
+<p class="source">A field test recorded <a href="https://www.mncee.org/sites/default/files/report-files/Simple-Retrofit-High-Eficiency-Natural-Gas-Water-Heater-Field-Test-Final-Report.pdf#page=37">startup overshoot on one design</a>. See <a href="https://www.hse.gov.uk/healthservices/scalding-burning.htm">HSE scalding guidance</a> and the <a href="https://www.cdc.gov/control-legionella/php/toolkit/potable-water-systems-module.html">CDC potable-water module</a>. Delivery examples are never storage prescriptions.</p>
+</article><footer></footer></section>
+<section data-title="Field sheet / Print one per condition">
+<header></header><article>
+<h2>Record the whole draw</h2>
+<p class="lead">Use one sheet per condition. Compare repeated ordinary draws. Keep the spray off people and stop if delivery becomes erratic or too hot.</p>
+<p><strong>Condition</strong> &nbsp; Continuous &nbsp; / &nbsp; Restart &nbsp; / &nbsp; First draw after preheat &nbsp; / &nbsp; Near fixture</p>
+<p>Anonymous outlet code __________________ &nbsp; Mixer and return type __________________</p>
+<p>Probe response ________________________ &nbsp; Sample interval _____________________</p>
+<table class="form">
+<tr><th>Observation</th><th>Trial A</th><th>Trial B</th><th>Trial C</th></tr>
+<tr><td>Steady outlet temperature (°C)</td><td></td><td></td><td></td></tr>
+<tr><td>Mixed fixture flow (L/min)</td><td></td><td></td><td></td></tr>
+<tr><td>Closed pause, if applicable (s)</td><td></td><td></td><td></td></tr>
+<tr><td>Time since preheat ended (s)</td><td></td><td></td><td></td></tr>
+<tr><td>First cold crossing (s)</td><td></td><td></td><td></td></tr>
+<tr><td>Last cold crossing (s)</td><td></td><td></td><td></td></tr>
+<tr><td>Total time below band (s)</td><td></td><td></td><td></td></tr>
+<tr><td>Minimum / maximum (°C)</td><td></td><td></td><td></td></tr>
+<tr><td>Cold volume (L)</td><td></td><td></td><td></td></tr>
+<tr><td>Volume to last crossing (L)</td><td></td><td></td><td></td></tr>
+<tr><td>Number of dips / hot spikes</td><td></td><td></td><td></td></tr>
+<tr><td>Record complete?</td><td></td><td></td><td></td></tr>
+</table>
+<h3>Unexpected behavior and reasons to exclude a run</h3>
+<div class="blank"></div><div class="blank"></div>
+<p class="fine">Start at first flow. Use a fast water-rated sensor and the actual mixed outlet. Record at least once per second through full recovery. Watch for a later dip. A slow probe can miss a spike. In the offline reader, enter elapsed seconds, temperature and optional flow using <code>time_s,temp_C,flow_L_min</code>. Record the shutdown separately. Keep personal files private.</p>
+<p class="source">Type directly in the 36 cells using a PDF form reader, or print this page. See <code>docs/PROTOCOL.md</code> for matched trials and <code>docs/trial-log.csv</code> for a blank digital log. Keep filled copies private.</p>
+</article><footer></footer></section>
+<section lang="zh-CN" class="zh" data-title="中文摘要">
+<header></header><article>
+<h2>冷水夹心，为什么先热、再冷、再热？</h2>
+<p class="lead">预热让管里先有一段热水。如果从预热切到正常用水时暂时供热不足，后面可能跟着较冷的水。刚开时感觉水暖，不能说明整段水温已经稳定。</p>
+<h3>短暂停顿，先比较两笔水量</h3>
+<p>假设花洒总流量为 8 升/分钟，暂停 10 秒，重开后前 15 秒是暖水，之后冷 18 秒。暂停时保持原流量会用掉 1.33 升。关水再开，如果只避开冷段要放掉 2.40 升，如果一直等到重新回暖则要放掉 4.40 升。</p>
+<p>如果正常连续出水本来就稳定，且有人在旁边，短暂停顿时移开水流、保持原开度，有时反而省水。长时间暂停应关水。用花洒实测总流量计算。面板显示的数字可能只代表热水支路。用水量差不能推算燃气费用。</p>
+<h3>预热后的第一次开水，单独记录</h3>
+<p>这种情况没有暂停期间的水量可比。让水流避开人体，保持平时开度，记录从开始到完整回暖的温度变化。关着龙头等，较冷的水可能仍在管里。有独立回水管也可能再次降温。若反复出现，请售后检查预热覆盖范围、供热衔接和回水状态。</p>
+<h3>产品设计，既要储备热量，也要有时间恢复</h3>
+<p>上例若冷段比稳定温度低 10°C，要把温降控制在 2°C 内，至少需要补入或暂时转移 80.37 千焦的热量缺口。若没有额外热源，要在相同流量下消化这部分缺口，还至少需要 72 秒稳定水流。</p>
+<table class="tight">
+<tr><th>数值试验</th><th>最大温降在 2°C 内的样本数</th></tr>
+<tr><td>6 升完全混合</td><td>706 / 2,048</td></tr>
+<tr><td>6 升固定延时分流</td><td>1,159 / 2,048</td></tr>
+<tr class="feature"><td>6 升冷热分区加末端混合</td><td>1,864 / 2,048</td></tr>
+<tr><td>同一组合方案，响应延迟增至 1.2 秒</td><td>1,109 / 2,048</td></tr>
+<tr><td>同一组合方案，两个冷段间只有 10 秒暖水流动</td><td>784 / 2,048</td></tr>
+</table>
+<div class="call">解压后打开 <code>index.html</code>，点击“中文指南”。页面支持离线读数和导出。模拟结果尚无实机验证。温降 2°C 只用于比较，不能判断洗浴安全。切勿根据本研究自行改装设备、管路或燃气保护装置。</div>
+<p class="source">完整中文摘要见 <code>docs/zh-CN.md</code>。英文原文、数据、代码及引用随项目提供。第 7 页可打印记录三次同条件试验。</p>
+</article><footer></footer></section>
+</body></html>

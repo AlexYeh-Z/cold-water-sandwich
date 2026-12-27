@@ -1,0 +1,60 @@
+{
+  "ref": {
+    "flow": 8,
+    "duration": 18,
+    "drop": 10,
+    "limit": 2
+  },
+  "design": [
+    {
+      "fraction": 0.2,
+      "shiftL": 0
+    },
+    {
+      "fraction": 0.2,
+      "shiftL": 2.4
+    },
+    {
+      "fraction": 0.2,
+      "shiftL": 4.8
+    },
+    {
+      "fraction": 0.2,
+      "shiftL": 7.2
+    },
+    {
+      "fraction": 0.2,
+      "shiftL": 9.6
+    }
+  ],
+  "robust": [
+    {
+      "fraction": 0.2,
+      "shiftL": 0
+    },
+    {
+      "fraction": 0.2,
+      "shiftL": 3
+    },
+    {
+      "fraction": 0.2,
+      "shiftL": 6
+    },
+    {
+      "fraction": 0.2,
+      "shiftL": 9
+    },
+    {
+      "fraction": 0.2,
+      "shiftL": 12
+    }
+  ],
+  "energy": 100.464,
+  "useful": 80.3712,
+  "power": 4.465067,
+  "ideal": 1.92,
+  "mixed": 10.755408,
+  "recovery": 72,
+  "passive": 4.8,
+  "checks": 90
+}

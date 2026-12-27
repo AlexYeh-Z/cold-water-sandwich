@@ -1,0 +1,27 @@
+{
+  "report": "https://www.mncee.org/sites/default/files/report-files/Actual-Savings-and-Performance-of-Natural-Gas-Tankless-Water-Heaters.pdf#page=69",
+  "table": 29,
+  "n": 9,
+  "sooner": 8,
+  "tied": 1,
+  "sensitivity": [
+    {
+      "ratio": 2,
+      "more": 6,
+      "same": 0,
+      "less": 3
+    },
+    {
+      "ratio": 2.5,
+      "more": 7,
+      "same": 0,
+      "less": 2
+    },
+    {
+      "ratio": 3,
+      "more": 9,
+      "same": 0,
+      "less": 0
+    }
+  ]
+}

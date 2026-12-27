@@ -1,0 +1,521 @@
+{
+  "fixed": {
+    "steady": 40,
+    "ambient": 20,
+    "loss": 0.013,
+    "maxKW": 25,
+    "seconds": 300,
+    "dt": 0.05
+  },
+  "draws": [
+    5,
+    7.5,
+    10
+  ],
+  "families": 216,
+  "n": 648,
+  "dips": 588,
+  "byFlow": [
+    {
+      "flow": 5,
+      "n": 216,
+      "dips": 180,
+      "medianPeak": 5.462404,
+      "medianSeconds": 19.45,
+      "medianColdL": 1.620833,
+      "medianThroughL": 3.816667
+    },
+    {
+      "flow": 7.5,
+      "n": 216,
+      "dips": 198,
+      "medianPeak": 7.686534,
+      "medianSeconds": 19.1,
+      "medianColdL": 2.3875,
+      "medianThroughL": 5.025
+    },
+    {
+      "flow": 10,
+      "n": 216,
+      "dips": 210,
+      "medianPeak": 9.484261,
+      "medianSeconds": 19.7,
+      "medianColdL": 3.283333,
+      "medianThroughL": 5.945833
+    }
+  ],
+  "faster": {
+    "n": 216,
+    "both": 180,
+    "disappear": 0,
+    "appear": 30,
+    "none": 6,
+    "peak": {
+      "lower": 0,
+      "tied": 0,
+      "higher": 216
+    },
+    "seconds": {
+      "lower": 84,
+      "tied": 6,
+      "higher": 126
+    },
+    "excess": {
+      "lower": 0,
+      "tied": 6,
+      "higher": 210
+    },
+    "onsetBoth": {
+      "lower": 180,
+      "tied": 0,
+      "higher": 0
+    },
+    "lastBoth": {
+      "lower": 170,
+      "tied": 0,
+      "higher": 10
+    },
+    "throughBoth": {
+      "lower": 0,
+      "tied": 0,
+      "higher": 180
+    },
+    "coldBoth": {
+      "lower": 0,
+      "tied": 0,
+      "higher": 180
+    },
+    "fasterMore": 170,
+    "earlierDeeper": 180,
+    "multiple": 0
+  },
+  "reversal": {
+    "n": 54,
+    "both": 48,
+    "disappear": 6,
+    "appear": 0,
+    "none": 0,
+    "peak": {
+      "lower": 54,
+      "tied": 0,
+      "higher": 0
+    },
+    "seconds": {
+      "lower": 54,
+      "tied": 0,
+      "higher": 0
+    },
+    "excess": {
+      "lower": 54,
+      "tied": 0,
+      "higher": 0
+    },
+    "onsetBoth": {
+      "lower": 48,
+      "tied": 0,
+      "higher": 0
+    },
+    "lastBoth": {
+      "lower": 48,
+      "tied": 0,
+      "higher": 0
+    },
+    "throughBoth": {
+      "lower": 48,
+      "tied": 0,
+      "higher": 0
+    },
+    "coldBoth": {
+      "lower": 48,
+      "tied": 0,
+      "higher": 0
+    },
+    "fasterMore": 0,
+    "earlierDeeper": 0,
+    "multiple": 0
+  },
+  "returns": [
+    {
+      "returnFlow": 3,
+      "compensate": 0,
+      "n": 216,
+      "both": 198,
+      "disappear": 0,
+      "appear": 0,
+      "none": 18,
+      "peak": {
+        "lower": 216,
+        "tied": 0,
+        "higher": 0
+      },
+      "seconds": {
+        "lower": 143,
+        "tied": 18,
+        "higher": 55
+      },
+      "excess": {
+        "lower": 198,
+        "tied": 18,
+        "higher": 0
+      },
+      "onsetBoth": {
+        "lower": 198,
+        "tied": 0,
+        "higher": 0
+      },
+      "lastBoth": {
+        "lower": 144,
+        "tied": 0,
+        "higher": 54
+      },
+      "throughBoth": {
+        "lower": 144,
+        "tied": 0,
+        "higher": 54
+      },
+      "coldBoth": {
+        "lower": 143,
+        "tied": 0,
+        "higher": 55
+      },
+      "fasterMore": 0,
+      "earlierDeeper": 0,
+      "multiple": 25
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 1,
+      "n": 216,
+      "both": 198,
+      "disappear": 0,
+      "appear": 0,
+      "none": 18,
+      "peak": {
+        "lower": 216,
+        "tied": 0,
+        "higher": 0
+      },
+      "seconds": {
+        "lower": 198,
+        "tied": 18,
+        "higher": 0
+      },
+      "excess": {
+        "lower": 198,
+        "tied": 18,
+        "higher": 0
+      },
+      "onsetBoth": {
+        "lower": 198,
+        "tied": 0,
+        "higher": 0
+      },
+      "lastBoth": {
+        "lower": 198,
+        "tied": 0,
+        "higher": 0
+      },
+      "throughBoth": {
+        "lower": 198,
+        "tied": 0,
+        "higher": 0
+      },
+      "coldBoth": {
+        "lower": 198,
+        "tied": 0,
+        "higher": 0
+      },
+      "fasterMore": 0,
+      "earlierDeeper": 0,
+      "multiple": 0
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 0,
+      "n": 216,
+      "both": 198,
+      "disappear": 0,
+      "appear": 0,
+      "none": 18,
+      "peak": {
+        "lower": 216,
+        "tied": 0,
+        "higher": 0
+      },
+      "seconds": {
+        "lower": 117,
+        "tied": 18,
+        "higher": 81
+      },
+      "excess": {
+        "lower": 198,
+        "tied": 18,
+        "higher": 0
+      },
+      "onsetBoth": {
+        "lower": 198,
+        "tied": 0,
+        "higher": 0
+      },
+      "lastBoth": {
+        "lower": 116,
+        "tied": 1,
+        "higher": 81
+      },
+      "throughBoth": {
+        "lower": 116,
+        "tied": 1,
+        "higher": 81
+      },
+      "coldBoth": {
+        "lower": 117,
+        "tied": 0,
+        "higher": 81
+      },
+      "fasterMore": 0,
+      "earlierDeeper": 0,
+      "multiple": 48
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 1,
+      "n": 216,
+      "both": 198,
+      "disappear": 0,
+      "appear": 0,
+      "none": 18,
+      "peak": {
+        "lower": 216,
+        "tied": 0,
+        "higher": 0
+      },
+      "seconds": {
+        "lower": 197,
+        "tied": 19,
+        "higher": 0
+      },
+      "excess": {
+        "lower": 198,
+        "tied": 18,
+        "higher": 0
+      },
+      "onsetBoth": {
+        "lower": 198,
+        "tied": 0,
+        "higher": 0
+      },
+      "lastBoth": {
+        "lower": 198,
+        "tied": 0,
+        "higher": 0
+      },
+      "throughBoth": {
+        "lower": 198,
+        "tied": 0,
+        "higher": 0
+      },
+      "coldBoth": {
+        "lower": 197,
+        "tied": 1,
+        "higher": 0
+      },
+      "fasterMore": 0,
+      "earlierDeeper": 0,
+      "multiple": 0
+    }
+  ],
+  "handoff": {
+    "n": 648,
+    "both": 120,
+    "disappear": 468,
+    "appear": 0,
+    "none": 60,
+    "peak": {
+      "lower": 648,
+      "tied": 0,
+      "higher": 0
+    },
+    "seconds": {
+      "lower": 588,
+      "tied": 60,
+      "higher": 0
+    },
+    "excess": {
+      "lower": 588,
+      "tied": 60,
+      "higher": 0
+    },
+    "onsetBoth": {
+      "lower": 0,
+      "tied": 120,
+      "higher": 0
+    },
+    "lastBoth": {
+      "lower": 120,
+      "tied": 0,
+      "higher": 0
+    },
+    "throughBoth": {
+      "lower": 120,
+      "tied": 0,
+      "higher": 0
+    },
+    "coldBoth": {
+      "lower": 120,
+      "tied": 0,
+      "higher": 0
+    },
+    "fasterMore": 0,
+    "earlierDeeper": 0,
+    "multiple": 0
+  },
+  "pause": [
+    {
+      "pause": 5,
+      "n": 588,
+      "keep": 534,
+      "stop": 0,
+      "depends": 54,
+      "tie": 0,
+      "medianDeltaLowL": 1.94375,
+      "medianDeltaHighL": 4.878125
+    },
+    {
+      "pause": 10,
+      "n": 588,
+      "keep": 465,
+      "stop": 15,
+      "depends": 108,
+      "tie": 0,
+      "medianDeltaLowL": 1.33125,
+      "medianDeltaHighL": 4.1625
+    },
+    {
+      "pause": 20,
+      "n": 588,
+      "keep": 315,
+      "stop": 75,
+      "depends": 198,
+      "tie": 0,
+      "medianDeltaLowL": 0.235417,
+      "medianDeltaHighL": 2.878125
+    },
+    {
+      "pause": 40,
+      "n": 588,
+      "keep": 81,
+      "stop": 267,
+      "depends": 240,
+      "tie": 0,
+      "medianDeltaLowL": -2.220833,
+      "medianDeltaHighL": 0.275
+    },
+    {
+      "pause": 60,
+      "n": 588,
+      "keep": 12,
+      "stop": 436,
+      "depends": 140,
+      "tie": 0,
+      "medianDeltaLowL": -4.625,
+      "medianDeltaHighL": -2.102083
+    }
+  ],
+  "convergence": [
+    {
+      "dt": 0.1,
+      "episodesChanged": 0,
+      "maxDeltaPeak": 0.058583,
+      "maxDeltaWidth": 0.1,
+      "maxDeltaLiters": 0.016667
+    },
+    {
+      "dt": 0.025,
+      "episodesChanged": 0,
+      "maxDeltaPeak": 0.029178,
+      "maxDeltaWidth": 0.05,
+      "maxDeltaLiters": 0.008333
+    }
+  ],
+  "horizon": {
+    "n": 864,
+    "seconds": 1200,
+    "latest": 192.75,
+    "changed": 0
+  },
+  "example": [
+    {
+      "family": 101,
+      "cold": 16,
+      "capacity": 9.5,
+      "gain": 0,
+      "delay": 5,
+      "pipe": 2,
+      "flow": 5,
+      "returnFlow": 0,
+      "compensate": 1,
+      "onset": 26.3,
+      "width": 21.8,
+      "peak": 4.132827,
+      "excess": 20.873623,
+      "last": 48.1,
+      "episodes": 1,
+      "endError": 0.000136,
+      "transit": 24,
+      "roundTrip": null,
+      "residualKJ": 3.72e-13,
+      "feasible": true,
+      "coldL": 1.816667,
+      "throughL": 4.008333
+    },
+    {
+      "family": 101,
+      "cold": 16,
+      "capacity": 9.5,
+      "gain": 0,
+      "delay": 5,
+      "pipe": 2,
+      "flow": 7.5,
+      "returnFlow": 0,
+      "compensate": 1,
+      "onset": 17.55,
+      "width": 22.55,
+      "peak": 5.869586,
+      "excess": 37.412801,
+      "last": 40.1,
+      "episodes": 1,
+      "endError": 0.000001,
+      "transit": 16,
+      "roundTrip": null,
+      "residualKJ": 1.05e-12,
+      "feasible": true,
+      "coldL": 2.81875,
+      "throughL": 5.0125
+    },
+    {
+      "family": 101,
+      "cold": 16,
+      "capacity": 9.5,
+      "gain": 0,
+      "delay": 5,
+      "pipe": 2,
+      "flow": 10,
+      "returnFlow": 0,
+      "compensate": 1,
+      "onset": 13.15,
+      "width": 21.45,
+      "peak": 7.452355,
+      "excess": 48.830985,
+      "last": 34.6,
+      "episodes": 1,
+      "endError": 0,
+      "transit": 12,
+      "roundTrip": null,
+      "residualKJ": -3.52e-12,
+      "feasible": true,
+      "coldL": 3.575,
+      "throughL": 5.766667
+    }
+  ],
+  "residualKJ": 8.58e-11
+}

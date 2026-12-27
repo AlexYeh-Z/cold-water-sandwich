@@ -1,0 +1,343 @@
+{
+  "instruments": [
+    {
+      "tau": 0,
+      "interval": 1,
+      "n": 2352,
+      "misses": 0,
+      "tracesWithAnyMiss": 0,
+      "medianPeakError": 0.131024,
+      "p95PeakError": 0.596375,
+      "medianWidthError": 0.05
+    },
+    {
+      "tau": 0.2,
+      "interval": 0.25,
+      "n": 2352,
+      "misses": 0,
+      "tracesWithAnyMiss": 0,
+      "medianPeakError": 0.094568,
+      "p95PeakError": 0.295499,
+      "medianWidthError": 0
+    },
+    {
+      "tau": 1,
+      "interval": 1,
+      "n": 2352,
+      "misses": 57,
+      "tracesWithAnyMiss": 15,
+      "medianPeakError": 0.527479,
+      "p95PeakError": 1.58335,
+      "medianWidthError": 0.15
+    },
+    {
+      "tau": 2,
+      "interval": 1,
+      "n": 2352,
+      "misses": 132,
+      "tracesWithAnyMiss": 33,
+      "medianPeakError": 1.018352,
+      "p95PeakError": 2.929548,
+      "medianWidthError": 0.55
+    },
+    {
+      "tau": 5,
+      "interval": 1,
+      "n": 2352,
+      "misses": 276,
+      "tracesWithAnyMiss": 69,
+      "medianPeakError": 2.287488,
+      "p95PeakError": 6.049579,
+      "medianWidthError": 2.45
+    },
+    {
+      "tau": 5,
+      "interval": 2,
+      "n": 2352,
+      "misses": 276,
+      "tracesWithAnyMiss": 69,
+      "medianPeakError": 2.297486,
+      "p95PeakError": 6.112598,
+      "medianWidthError": 2.5
+    }
+  ],
+  "timing": [
+    {
+      "returnFlow": 0,
+      "compensate": 1,
+      "wait": 3,
+      "n": 588,
+      "first": 588,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 0,
+      "compensate": 1,
+      "wait": 5,
+      "n": 588,
+      "first": 508,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 0,
+      "compensate": 1,
+      "wait": 10,
+      "n": 588,
+      "first": 396,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 0,
+      "compensate": 1,
+      "wait": 20,
+      "n": 588,
+      "first": 256,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 0,
+      "compensate": 1,
+      "wait": 30,
+      "n": 588,
+      "first": 196,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 0,
+      "compensate": 1,
+      "wait": 60,
+      "n": 588,
+      "first": 60,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 0,
+      "wait": 3,
+      "n": 198,
+      "first": 198,
+      "afterCold": 24
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 0,
+      "wait": 5,
+      "n": 198,
+      "first": 150,
+      "afterCold": 23
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 0,
+      "wait": 10,
+      "n": 198,
+      "first": 132,
+      "afterCold": 23
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 0,
+      "wait": 20,
+      "n": 198,
+      "first": 77,
+      "afterCold": 22
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 0,
+      "wait": 30,
+      "n": 198,
+      "first": 52,
+      "afterCold": 19
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 0,
+      "wait": 60,
+      "n": 198,
+      "first": 11,
+      "afterCold": 11
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 1,
+      "wait": 3,
+      "n": 198,
+      "first": 198,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 1,
+      "wait": 5,
+      "n": 198,
+      "first": 150,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 1,
+      "wait": 10,
+      "n": 198,
+      "first": 132,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 1,
+      "wait": 20,
+      "n": 198,
+      "first": 66,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 1,
+      "wait": 30,
+      "n": 198,
+      "first": 34,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 3,
+      "compensate": 1,
+      "wait": 60,
+      "n": 198,
+      "first": 0,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 0,
+      "wait": 3,
+      "n": 198,
+      "first": 182,
+      "afterCold": 47
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 0,
+      "wait": 5,
+      "n": 198,
+      "first": 138,
+      "afterCold": 46
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 0,
+      "wait": 10,
+      "n": 198,
+      "first": 122,
+      "afterCold": 44
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 0,
+      "wait": 20,
+      "n": 198,
+      "first": 72,
+      "afterCold": 30
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 0,
+      "wait": 30,
+      "n": 198,
+      "first": 24,
+      "afterCold": 24
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 0,
+      "wait": 60,
+      "n": 198,
+      "first": 11,
+      "afterCold": 11
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 1,
+      "wait": 3,
+      "n": 198,
+      "first": 182,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 1,
+      "wait": 5,
+      "n": 198,
+      "first": 138,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 1,
+      "wait": 10,
+      "n": 198,
+      "first": 108,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 1,
+      "wait": 20,
+      "n": 198,
+      "first": 66,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 1,
+      "wait": 30,
+      "n": 198,
+      "first": 0,
+      "afterCold": 0
+    },
+    {
+      "returnFlow": 6,
+      "compensate": 1,
+      "wait": 60,
+      "n": 198,
+      "first": 0,
+      "afterCold": 0
+    }
+  ],
+  "decisions": [
+    {
+      "pause": 5,
+      "n": 588,
+      "keep": 474,
+      "stop": 0,
+      "uncertain": 114
+    },
+    {
+      "pause": 10,
+      "n": 588,
+      "keep": 390,
+      "stop": 1,
+      "uncertain": 197
+    },
+    {
+      "pause": 20,
+      "n": 588,
+      "keep": 222,
+      "stop": 39,
+      "uncertain": 327
+    },
+    {
+      "pause": 40,
+      "n": 588,
+      "keep": 30,
+      "stop": 189,
+      "uncertain": 369
+    },
+    {
+      "pause": 60,
+      "n": 588,
+      "keep": 3,
+      "stop": 365,
+      "uncertain": 220
+    }
+  ]
+}

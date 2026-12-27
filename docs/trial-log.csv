@@ -1,0 +1,1 @@
+trial_id,condition,fixture_code,return_type,mixer_type,preheat_to_draw_s,pause_s,steady_C,steady_range_K,steady_flow_L_min,sample_interval_s,probe_response_s,onset_s,last_crossing_s,cold_duration_s,cold_volume_L,through_volume_L,min_C,max_C,cold_episodes,hot_seconds,complete,notes

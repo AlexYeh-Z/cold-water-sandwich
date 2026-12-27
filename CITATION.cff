@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite the version you ran and identify the scenario or test split."
+type: software
+title: "Cold Water Sandwich"
+version: "1.0.0"
+authors:
+  - name: "Cold Water Sandwich contributors"
+license: MIT
+abstract: >-
+  A reproducible numerical comparison of shower interruption costs,
+  preheated hot water recirculation and thermal storage for on-demand
+  water heating. Includes a local temperature and flow trace reader.
+keywords:
+  - domestic hot water
+  - recirculation
+  - tankless water heaters
+  - thermal storage
+  - water conservation

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Cold Water Sandwich · An offline experiment</title>
+<style>/*APP_CSS*/</style>
+</head>
+<body>
+<a href="#workspace" class="skip">Skip to the experiment</a>
+<header>
+ <div class="wrap mast">
+  <div class="wordmark"><svg width="52" height="34" viewBox="0 0 52 34" aria-hidden="true">
+   <path d="M3 6h20M29 6h20M3 28h20M29 28h20" fill="none" stroke="#aa4c0d" stroke-width="5" stroke-linecap="round"/>
+   <path d="M3 17h46" fill="none" stroke="#155da1" stroke-width="5" stroke-linecap="round"/>
+  </svg>Cold Water Sandwich</div>
+  <div class="utilities"><button type="button" class="flat" id="guide" lang="zh-CN" aria-expanded="false" aria-controls="chinese">中文指南</button><button type="button" class="flat" id="reset">Reset example</button></div>
+ </div>
+ <div class="wrap" lang="zh-CN" id="chinese" hidden>
+  <h2>先分清两次开水</h2>
+  <p>洗澡时短暂停顿，先比较维持稳定流量与关水重开后会放掉的水量。左边填花洒总流量、重开后多久变冷、冷多久和暂停时长。预热后首次开水，选择 “After preheat”，这时没有暂停用水的对比。</p>
+  <p>“Buffers” 演示几种储热策略。“Read a trace” 可导入单次出水的秒数、水温和花洒流量。记录只在本页处理。示例为合成数据，2°C 用于比较。测量时水流避开人体，切勿靠倒计时判断水温安全，也不要据此改装燃气或水路设备。</p>
+ </div>
+ <nav class="wrap" aria-label="Experiments">
+   <a href="#household" aria-current="page">Household</a>
+   <a href="#buffers">Buffers</a>
+   <a href="#reader">Read a trace</a>
+ </nav>
+</header>
+<noscript>This offline calculator requires JavaScript. The repository includes the equations and data in plain text.</noscript>
+<main class="wrap" id="workspace" tabindex="-1">
+<section id="household" class="page">
+ <h1>Should the water keep running?</h1>
+ <p class="intro">Compare a brief pause with the water you would let run past you after restarting. Use the <strong>total flow at the shower</strong>. Panel readings may cover only one branch.</p>
+ <div class="switch" role="group" aria-label="When the dip happens">
+  <button id="restart" aria-pressed="true" type="button">Short pause</button><button id="preheat" aria-pressed="false" type="button">After preheat</button>
+ </div>
+ <div class="layout">
+  <div class="controls">
+   <h2>One shower</h2>
+   <div id="homeFields">
+    <!--field hFlow|Fixture flow|8|0.1|60|0.1|L/min-->
+    <!--field hStart|Warm lead|15|0|600|1|s-->
+    <!--field hWidth|Cold duration|18|0|600|1|s-->
+    <div id="pauseInputs">
+     <!--field hPause|Pause|10|0|600|1|s-->
+     <label class="check"><input id="separate" type="checkbox"> Different flow during the pause</label>
+     <div id="keepFields" hidden><!--field hKeep|Steady flow|8|0.1|60|0.1|L/min--></div>
+    </div>
+   </div>
+   <p class="hint">Start the clock when water flows. Enter the duration of a single cold dip. Use the reader for varying flow or more than one dip.</p>
+  </div>
+  <div class="display">
+   <div class="topline"><h2 id="timelineTitle">After reopening</h2><span class="tag">Single dip</span></div>
+   <div id="timeChart" class="chart"></div>
+   <div id="waterOutput" aria-live="polite"></div>
+  </div>
+ </div>
+ <p id="homeError" class="error" role="alert"></p>
+ <p class="caution">Keep the stream off people while testing. An initially warm stream can turn cold, then hot. Never judge suitability by a timer. Stop if delivery is unpredictable or too hot.</p>
+ <details id="scaleDetails">
+  <summary>Does the delay follow time or volume?</summary>
+  <p>Compare two ordinary, stable flows at the same mix. Use the same event in both runs, either onset or duration. Both mechanisms can coexist.</p>
+  <div class="subgrid"><div>
+   <!--field scaleQ1|Flow A|6|0.1|60|0.1|L/min-->
+   <!--field scaleT1|Time A|24|0|3600|0.5|s-->
+  </div><div>
+   <!--field scaleQ2|Flow B|9|0.1|60|0.1|L/min-->
+   <!--field scaleT2|Time B|16|0|3600|0.5|s-->
+  </div></div>
+  <div id="scaleOut" class="answer" aria-live="polite"></div>
+ </details>
+ <details id="loopDetails">
+  <summary>Could a warm return bring back a second dip?</summary>
+  <p>Independent model of a warm, dedicated return. Compare the same 7.5 L/min draw with and without additional circulating water. Settings here change the simulation only.</p>
+  <div class="subgrid">
+   <div><!--field lPower|Heating gap|5|0|20|0.5|s-->
+   <!--field lReturn|Extra return|6|0|10|0.5|L/min--></div>
+   <div><!--field lPipe|Each pipe|2|0.5|5|0.5|L-->
+   <!--field lMass|Heat capacity|4|2|16|0.5|kJ/K--></div>
+  </div>
+  <div id="loopOutput" aria-live="polite"></div>
+  <p class="hint">Both pipes start warm. Incoming water is 16 °C. At 40 °C steady delivery, adjusted power offsets the modeled temperature loss in the returning water, subject to a 25 kW cap. These inputs do not describe any specific heater.</p>
+ </details>
+</section>
+<section id="buffers" class="page" hidden>
+ <h1>Can a buffer hide the dip?</h1>
+ <p class="intro">Compare two stores of equal nominal volume. A mixed chamber spreads the dip over time. A hybrid holds back cooler water, then releases it gradually through a smaller chamber.</p>
+ <div class="layout">
+  <div class="controls">
+   <h2>Square pulse</h2>
+   <!--field bFlow|Draw flow|8|1|20|0.1|L/min-->
+   <!--field bDuration|Cold duration|18|1|90|1|s-->
+   <!--field bDepth|Temperature drop|10|1|30|0.5|°C-->
+   <!--field bSize|Each buffer|6|1|48|0.5|L-->
+   <!--field bDelay|Response lag|0.3|0|3|0.05|s-->
+   <label class="check"><input id="again" type="checkbox"> Repeat the dip</label>
+   <div id="gapFields" hidden><!--field bGap|Warm flow between|10|0|240|1|s--></div>
+   <p class="hint">A second dip follows a period of warm, flowing water. The gap represents recharge time under flow.</p>
+  </div>
+  <div class="display">
+   <div class="topline"><h2>Temperature below steady</h2><span class="tag">Model</span></div>
+   <div id="bufferChart" class="chart"></div>
+   <div id="bufferSummary" aria-live="polite"></div>
+   <button type="button" id="saveCurves" class="secondary">Save curves as CSV</button>
+  </div>
+ </div>
+ <p id="bufferError" class="error" role="alert"></p>
+ <p class="caution">Research model only. A 2 °C drop is a comparison criterion. Real equipment needs independent protection against scalds, pressure faults and unsafe water storage. Do not modify gas or plumbing equipment.</p>
+ <h2>What one isolated pulse requires</h2>
+ <div id="ideal" class="prose"></div>
+ <details><summary>What does the hybrid assume?</summary>
+  <p>Each run starts 15 s before the dip. Usable volume is 85% of nominal. The store starts 0.5 °C below steady. The last 0.8 L of nominal hybrid volume is fully mixed. The upstream store exchanges up to 95% of the instantaneous delivery with a separate reserve. The target drop is 1.8 °C and the controller under-reads it by 0.25 °C. Each transfer entrains up to 7.5% of the exchanged volume between regions.</p>
+  <p>Only the default 6 L design was selected by the study. Changing the size keeps the final chamber and controller fixed. There is no water-pressure model, heat input, heat loss or feedback to the heater. Power and storage bounds assume ideal conditions.</p>
+ </details>
+</section>
+<section id="reader" class="page" hidden>
+ <h1>What reached the shower?</h1>
+ <p class="intro">Use one complete draw starting at first flow. This page processes data locally. Nothing is uploaded. Times are seconds, temperatures °C, and optional total fixture flow L/min.</p>
+ <div class="layout">
+  <div class="controls">
+   <h2>Readings</h2>
+   <div class="fileRow"><label for="upload" class="secondary">Open CSV</label><input id="upload" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain">
+   <button class="flat" id="clear" type="button">Clear</button></div>
+   <label for="raw" class="monoLabel">time_s,temp_C,flow_L_min</label>
+   <textarea id="raw" rows="6" spellcheck="false" autocomplete="off" placeholder="Paste readings or choose an example"></textarea>
+   <label for="example">Load synthetic example</label>
+   <select id="example"><option value="">Choose a record</option><option value="single" selected>One cold dip</option><option value="variable-flow">Variable flow</option><option value="two-dips">Two cold dips</option><option value="overshoot">Hot overshoot</option><option value="partial">Missing recovery</option><option value="cold-start">Cold from the start</option><option value="stable">Stable stream</option></select>
+   <!--field rSteady|Measured steady|40|1|90|0.1|°C-->
+   <div id="fallback"><!--field rFlow|Fallback flow|8|0.1|60|0.1|L/min--></div>
+   <label class="check"><input type="checkbox" id="rRestart" checked> This was a restart after a pause</label>
+   <div id="readPause"><!--field rPause|Pause|10|0|3600|1|s-->
+   <!--field rKeep|Steady flow|8|0.1|60|0.1|L/min--></div>
+  </div>
+  <div class="display">
+   <div class="topline"><h2 id="readTitle">Trace</h2><span class="tag" id="origin">Synthetic</span></div>
+   <div id="readerChart" class="chart"></div>
+   <p id="readError" class="error" role="alert"></p>
+   <div id="readSummary" aria-live="polite"></div>
+   <button type="button" id="saveReport" class="secondary">Save analysis as JSON</button>
+  </div>
+ </div>
+ <p class="caution">Look for hot spikes as well as cold dips. A slow sensor can miss both. The reader checks the recorded tail only. No record can certify future temperature or safe exposure.</p>
+ <details><summary>How to prepare a record</summary>
+  <p>Start at 0 s. Measure the mixed stream away from people. Use a fast, water-rated instrument. Keep flow positive and include the full recovery. Use an independently measured steady temperature. Include flow at every sample or omit the whole column and enter a fallback flow.</p>
+  <p>For a first draw after preheating, clear the restart checkbox. Use one row per second or faster and continue well beyond all previously observed dips. The last 5 s must lie within the comparison band for the basic completeness check. Multiple dips and records with hot excursions are flagged for review. Limit each file to 5 MiB and 100,000 samples.</p>
+ </details>
+</section>
+</main>
+<footer><div class="wrap foot"><span>Cold Water Sandwich · 1.0.0</span><span>Offline research tool · No appliance connection</span></div></footer>
+<script>/*APP_JS*/</script>
+</body>
+</html>
